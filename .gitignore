@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Env
+.env
+
+# Data (keep structure, ignore content)
+data/raw/*
+data/state/*
+data/logs/*
+data/exports/*
+!data/raw/.gitkeep
+!data/state/.gitkeep
+!data/logs/.gitkeep
+
+# Playwright browsers are installed per-user, not in repo
+.playwright/
+
+# IDE
+.vscode/
+.idea/

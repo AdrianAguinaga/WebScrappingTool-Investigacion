@@ -1,0 +1,26 @@
+# Global runtime settings. Overridable via env vars (WSCRAP_*).
+
+# HTTP
+user_agent: "wscrap/0.1 (+research; contact: you@example.com)"
+request_timeout: 20            # seconds
+robotstxt_obey: true
+concurrent_requests: 16
+concurrent_per_domain: 2
+download_delay: 0.5            # polite base delay; autothrottle adjusts further
+
+# Trafilatura thresholds (when extraction is considered "empty")
+min_text_chars: 300            # below this -> mark needs_fallback
+min_word_count: 60
+
+# Playwright fallback
+fallback_concurrency: 4
+fallback_timeout: 30           # seconds
+fallback_wait_until: "networkidle"
+
+# Storage
+sqlite_path: "data/state/state.db"
+jsonl_dir: "data/raw"
+log_dir: "data/logs"
+
+# Discovery behaviour
+max_urls_per_source: 2000      # cap per source per run (safety)

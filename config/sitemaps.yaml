@@ -1,0 +1,8 @@
+# Sitemaps to crawl per topic. Key = topic slug.
+# Each entry can be a full sitemap URL or a root domain (the parser will try robots.txt -> sitemap.xml).
+
+ai_accounting:
+  - "https://www.journalofaccountancy.com/sitemap.xml"
+  - "https://www.cpajournal.com/sitemap_index.xml"
+  - "https://www.accountingtoday.com/sitemap.xml"
+  - "https://www.aicpa-cima.com/sitemap.xml"

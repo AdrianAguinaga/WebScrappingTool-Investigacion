@@ -1,0 +1,10 @@
+# Directed search queries per topic. Executed against SearXNG (or Bing/Google CSE if keys set).
+
+ai_accounting:
+  - '"artificial intelligence" accounting adoption'
+  - '"machine learning" audit perception'
+  - 'ChatGPT auditor workflow'
+  - 'AI bookkeeping survey'
+  - 'generative AI CPA profession'
+  - '"artificial intelligence" contabilidad percepción'
+  - 'IA auditoría uso encuesta'

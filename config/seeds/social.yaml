@@ -1,0 +1,16 @@
+# Social sources per topic. Each platform has its own sub-keys.
+
+ai_accounting:
+  reddit:
+    subreddits: ["Accounting", "cpa", "ArtificialIntelligence", "Bookkeeping"]
+    listings: ["hot", "new"]           # which listing pages to fetch
+    limit: 50                          # posts per subreddit per run
+  mastodon:
+    tags: ["accounting", "AI", "auditAI", "fintech"]
+    limit: 40
+  bluesky:
+    queries: ["AI accounting", "ChatGPT audit", "CPA artificial intelligence"]
+    limit: 40
+  x:
+    # Stub — requires paid TWITTER_BEARER and respects TOS.
+    queries: []

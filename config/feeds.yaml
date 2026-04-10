@@ -1,0 +1,8 @@
+# RSS / Atom feeds per topic.
+
+ai_accounting:
+  - "https://www.journalofaccountancy.com/feed/all-articles-rss.xml"
+  - "https://www.accountingtoday.com/feed"
+  - "https://www.cpajournal.com/feed/"
+  - "https://export.arxiv.org/rss/cs.AI"
+  - "https://export.arxiv.org/rss/q-fin.GN"
