@@ -34,6 +34,10 @@ class WScrapGUI:
         self.root.title("WebScrappingTool GUI - Alto Contraste y Letras Grandes")
         # Ventana más grande para acomodar fuentes enormes
         self.root.geometry("1400x1200")
+        try:
+            self.root.state("zoomed") # Maximiza la ventana en Windows
+        except:
+            pass
         
         # --- ESTILO GLOBAL DE ACCESIBILIDAD ---
         style = ttk.Style(self.root)
@@ -332,6 +336,9 @@ class WScrapGUI:
         self.csv_stop_btn = ttk.Button(btn_frame, text="⏹ Stop", command=self.stop_csv_processing, state="disabled")
         self.csv_stop_btn.pack(side=tk.LEFT, padx=10)
         
+        self.t2_clean_text = tk.BooleanVar(value=True)
+        ttk.Checkbutton(btn_frame, text="Limpiar texto (quitar saltos de línea y múltiples espacios)", variable=self.t2_clean_text).pack(side=tk.LEFT, padx=10)
+        
         tree_frame = ttk.Frame(parent, padding=20)
         tree_frame.pack(fill=tk.BOTH, expand=True)
         
@@ -413,10 +420,19 @@ class WScrapGUI:
                         try:
                             downloaded = trafilatura.fetch_url(url)
                             if downloaded:
-                                result = trafilatura.extract(downloaded, output_format="json")
+                                result = trafilatura.extract(
+                                    downloaded, 
+                                    output_format="json",
+                                    include_images=False,
+                                    include_links=False,
+                                    include_comments=False,
+                                    favor_precision=True
+                                )
                                 if result:
                                     data = json.loads(result)
                                     extracted_text = data.get("text", "")
+                                    if self.t2_clean_text.get():
+                                        extracted_text = self._clean_extracted_text(extracted_text)
                                     if not existing_year:
                                         date_str = data.get("date", "")
                                         if date_str:
@@ -479,7 +495,10 @@ class WScrapGUI:
 
         # 4. Filtro de Errores
         self.t3_filter_errors = tk.BooleanVar(value=True)
-        ttk.Checkbutton(map_frame, text="Ignorar/Borrar final si hubo ERROR (Filter out)", variable=self.t3_filter_errors).grid(row=2, column=0, columnspan=2, padx=10, pady=20, sticky="w")
+        ttk.Checkbutton(map_frame, text="Ignorar/Borrar final si hubo ERROR (Filter out)", variable=self.t3_filter_errors).grid(row=2, column=0, padx=10, pady=20, sticky="w")
+
+        self.t3_clean_text = tk.BooleanVar(value=True)
+        ttk.Checkbutton(map_frame, text="Limpiar texto (quitar saltos de línea y múltiples espacios)", variable=self.t3_clean_text).grid(row=2, column=1, padx=10, pady=20, sticky="w")
 
         # 5. Controles Run
         btn_frame = ttk.Frame(top_frame)
@@ -626,11 +645,21 @@ class WScrapGUI:
                         try:
                             downloaded = trafilatura.fetch_url(url)
                             if downloaded:
-                                result = trafilatura.extract(downloaded, output_format="json")
+                                result = trafilatura.extract(
+                                    downloaded, 
+                                    output_format="json",
+                                    include_images=False,
+                                    include_links=False,
+                                    include_comments=False,
+                                    favor_precision=True
+                                )
                                 if result:
                                     data = json.loads(result)
                                     extracted_text = data.get("text", "")
                                     
+                                    if self.t3_clean_text.get():
+                                        extracted_text = self._clean_extracted_text(extracted_text)
+                                        
                                     if not existing_year and year_idx is not None:
                                         date_str = data.get("date", "")
                                         if date_str:
@@ -673,6 +702,21 @@ class WScrapGUI:
             self.t3_processing = False
             self.root.after(0, lambda: self.t3_run_btn.config(state="normal"))
             self.root.after(0, lambda: self.t3_stop_btn.config(state="disabled"))
+
+
+    def _clean_extracted_text(self, text):
+        if not text:
+            return ""
+        import re
+        # Remover cualquier etiqueta HTML que se haya filtrado
+        text = re.sub(r'<[^>]+>', ' ', text)
+        # Quitar referencias de estilo markdown o captions de imágenes/enlaces que pueden quedar huérfanos
+        text = re.sub(r'\[.*?\]\(.*?\)', ' ', text)
+        # Reemplazar saltos de línea y retornos de carro por espacios
+        text = text.replace('\n', ' ').replace('\r', ' ')
+        # Eliminar múltiples espacios
+        text = re.sub(r'\s+', ' ', text)
+        return text.strip()
 
 
 if __name__ == "__main__":
